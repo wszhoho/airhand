@@ -425,9 +425,10 @@ impl Remote {
             )
     }
 
-    // Text cells and app-list rows must always be reachable, even when pinned.
+    // App-list rows must always be reachable, even when pinned. Terminal
+    // windows have a tab strip of their own and never mount the video dock.
     pub(super) fn session_content(&self, content: AnyElement) -> AnyElement {
-        if self.terminal.is_none() && self.apps.choices.is_none() {
+        if self.apps.choices.is_none() {
             return content;
         }
         let gap = px(2. * MARGIN + THICKNESS);
@@ -755,17 +756,7 @@ impl Remote {
                 })),
             );
         }
-        if let Some(term) = &self.terminal {
-            if !self.view_only && term.accepts_input(sid) {
-                let paste = tr("粘贴文本", "Paste text");
-                bar.caption(
-                    action(cx, "paste", "clipboard-paste", paste)
-                        .on_click(cx.listener(move |this, _, w, cx| this.paste(sid, w, cx))),
-                    paste,
-                    120.,
-                );
-            }
-        } else if self.apps.choices.is_none() {
+        if self.apps.choices.is_none() {
             let (mouse_title, mouse_label) = self.mouse_labels();
             let keys = (
                 tr("快捷键与按键映射", "Shortcuts & key mapping"),
@@ -911,6 +902,9 @@ impl Remote {
                 },
             )));
         }
+        if let Some(mic) = self.mic_button(sid, cx) {
+            bar.push(mic);
+        }
         if self.in_control_mode()
             && let Some(state @ (PrivacyState::On | PrivacyState::Off | PrivacyState::ScreenOnly)) =
                 self.privacy
@@ -944,11 +938,7 @@ impl Remote {
         } else {
             tr("固定工具栏", "Pin toolbar")
         };
-        let disconnect = if self.terminal.is_some() {
-            tr("断开并保留终端", "Disconnect and keep the shell running")
-        } else {
-            tr("断开", "Disconnect")
-        };
+        let disconnect = tr("断开", "Disconnect");
         bar.divider(side);
         bar.push(
             action(cx, "pin", "pin", pin)

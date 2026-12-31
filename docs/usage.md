@@ -41,7 +41,7 @@ The pairing code is hidden by default. Click the eye to reveal it for 30 seconds
 - Find the relay by address and copy its **control code** and, for a new controller, its **pairing code**. Changing a control code ends sessions and terminals, replaces the pairing code and forgets existing pairings **on that relay only**. Changing only the pairing code does not revoke previously paired controllers. Use **Forget all** to revoke their access.
 - **Connected to this device** lists active connections, session types and safety codes. Use **Disconnect all** to end them.
 
-Under **Share this device**, use **Sharing & pairing** for connections and pairing, and **Access & privacy** for viewing permissions, terminals, locking and privacy mode. **Settings → General** shows the startup and power options supported by the host. The packaged Mac app also offers **Uninstall Airhand** there (see [Uninstalling](#uninstalling)).
+Under **Share this device**, use **Sharing & pairing** for connections and pairing, **Local terminals** for shells opened here by other devices, and **Access & privacy** for viewing permissions, terminal access, locking and privacy mode. **Settings → General** shows the startup and power options supported by the host. The packaged Mac app also offers **Uninstall Airhand** there (see [Uninstalling](#uninstalling)).
 
 The tray menu shows the host status or control code. Choose **Open Airhand**, **This device…** or **Settings…**. When connected, you can copy the control code or disconnect controllers. The tray also shows available updates and offers **Quit Airhand**.
 
@@ -207,7 +207,7 @@ On Linux, `$XDG_CONFIG_HOME` defaults to `~/.config` and `$XDG_DATA_HOME` to `~/
 
 Open **Settings → Storage & data** to locate the folders, clear stale partial downloads, reset appearance or export a local diagnostic summary. **Export JSON** creates a plaintext device list containing private control codes, relay addresses and device preferences, **not** credentials, keys or trust records. Keep it private. **Import JSON** adds missing devices without replacing existing ones. You may need to pair again.
 
-The desktop console and pairing window use the system's blur effect where available. The web console background follows the light or dark theme. Remote video and terminals stay opaque.
+The desktop console and pairing window use the system's blur effect where available. On Windows 10 and Windows 11 21H2, they use an opaque gradient in the selected light or dark theme to avoid lag when dragging windows. The web console background follows the light or dark theme. Remote video and terminals stay opaque.
 
 **Share through multiple relays**: in **Settings → Connections & servers**, add a relay, then choose **Share this device** on each relay that should accept connections. Verify the address and fingerprint before confirming. Adding a relay does not enable hosting. All relays are peers and register, reconnect and pair independently. Only a fresh host configuration starts with the build-time relay enabled. You can disable or remove any entry, including the last one.
 
@@ -374,7 +374,7 @@ Quick connect also uses the matching saved device when you enter its code or LAN
 - **Sync clipboard** (on by default): requires a control grant and a live picture. Use **More** to turn it off for this session. View-only sessions never read or write the clipboard.
 - **System shortcuts** (Windows controller): **Off**, **Fullscreen** only or **Focused** (default, including windowed mode). Each display window uses its own fullscreen state. A temporary change under **Keys** does not affect mappings or manual shortcut buttons.
   - While the keyboard button shows **Active**, the remote receives `Alt+Tab`, `Alt+Shift+Tab`, `Alt+F4`, `Alt+Space`, `Win+D/E/R/I/V/Tab/Space`, `Win+Arrow`, `Win+Shift+Left/Right` and `Win+Ctrl+Left/Right`. With Ctrl / ⌘ swapped, `Win+Left/Right` sends `Ctrl+Left/Right` to a Mac. `Win+L` and `Ctrl+Alt+Del` stay local.
-  - Esc pauses forwarding; click the picture to resume. Opening a menu or leaving the window releases capture. If **Local** appears, reselect a mode in the keyboard panel to retry. Selecting a mode closes the panel and returns to the picture.
+  - Esc pauses forwarding; click the picture to resume. Opening a menu or leaving the window releases capture. In **Focused** mode, clicking back into the remote picture from your local desktop restores capture. If **Local** appears, reselect a mode in the keyboard panel to retry. Selecting a mode closes the panel and returns to the picture.
 - **macOS controller**: System shortcuts are **Off** by default. Select **Fullscreen** or **Focused** to ask macOS to yield symbolic shortcuts such as ⌘ Space to the remote picture. This is a system group, not the Windows list. Universal Access shortcuts stay local; macOS or application menus may reserve other combinations. If needed, open **Accessibility** from the keyboard panel, grant Airhand access and reselect the mode. Esc pauses capture; click the picture to resume. Manual shortcut buttons need no local Accessibility permission.
 - **Linux controller**: System shortcuts default to **Off**. **Fullscreen** or **Focused** requests keyboard capture on X11 or shortcut inhibition for this window on native Wayland. Your desktop may ask permission or retain some keys. **Waiting** is not a grant. If unavailable, use the buttons or select the mode again to retry. Esc pauses capture; click the picture to resume. XWayland cannot take over the compositor's shortcuts.
 - In a separate display window, the keyboard icon pauses or resumes capture in that window only. Change the session policy in the main window.
@@ -389,6 +389,7 @@ Quick connect also uses the matching saved device when you enter its code or LAN
 - **Keys → Custom shortcuts & mappings**: while controlling a desktop, select **Global** or **This device** and click **Add**. Record or type the keys, e.g. `F8` as the trigger and `Ctrl+Shift+Esc` as the target. Type combinations intercepted by the OS manually. Leave the trigger blank for a button only. Each list supports up to 24 entries. Reorder, edit, disable or pin up to two favorites on a wide horizontal toolbar. Editing an inherited list creates a device override. **Restore global shortcuts** removes that override. Mappings only apply to focused remote control views. Esc and F11 are reserved and cannot be triggers.
 - **Network & performance**: click the FPS / latency area (or waveform icon in narrow windows) to see the last 30 seconds of RTT, jitter, incoming media rate and available direct / relay probes. Impaired frames include frames delayed by retransmission or skipped on decode, not the packet loss rate. Expand **Frame details & clock sync** for per-stream timings and counts. Unavailable readings show `—`.
 - **More** holds clipboard, device forwarding, OBS output, annotation and other available tools. Close ordinary panels with ×, Esc or a click outside; the dismissing click stays local. Closing **More** or switching windows releases held keys, unlocks the mouse and stops gamepad forwarding. When annotating or forwarding a device, use the stop controls instead.
+- **More → Devices & output** shows why a gamepad, microphone or camera is temporarily unavailable. Follow the instructions on the **remote computer**. When the host reports that the device is available again, turn forwarding back on, or select **Retry** where offered. Forwarding never restarts automatically. View-only sessions and unsupported hosts do not show these controls.
 - **Windows controllers**: while capture is active, the focused desktop or separate display window forwards Win+D/E/R/Tab, Alt+Tab, Alt+Shift+Tab, Alt+F4 and Alt+Space. To switch local windows, press Esc to pause forwarding before using Alt+Tab. Click the remote picture or refocus it to resume. Forwarding stops on focus loss, in view-only mode or on disconnect. Win alone, Win+L and Ctrl+Alt+Delete stay local.
 - For a Windows lock screen requiring Ctrl+Alt+Delete, use the keyboard panel's shortcut rather than pressing the local system keys. This requires an [all-users host](#windows-installation) and an active USB HID keyboard (usbip-win2). Software input and privacy mode blocking local input cannot send it.
 - **Network route** in **Settings → Connections & servers → Default network route** is saved on the controller for new connections and reconnects, without interrupting current sessions. **Automatic** (default) compares latency and favors direct when close. **Prefer direct** uses a stable direct path for video and audio even when the relay is faster, falling back if it drops. **Relay only** skips candidate exchange and hole punching entirely. Even on direct, the relay carries a copy of control messages.
@@ -405,7 +406,7 @@ In the web console, use **Connect to another device** or **Recent connections**.
   - **Edge scroll**: the picture scrolls while the pointer stays near an edge, faster closer to the edge
 - **If the Windows lock screen asks you to press Ctrl+Alt+Delete**, choose **Send shortcut → Ctrl + Alt + Del** in the toolbar. On a Windows controller, pressing the keys opens the local security screen even in fullscreen. The host needs [Airhand installed for all users](#windows-installation) and an active USB HID keyboard (requires usbip-win2). The shortcut won't work with software input or while privacy mode blocks local input.
 - **Send shortcut → Swap Ctrl and ⌘ Command**: When controlling a Windows desktop from a Mac, turn this on to copy and paste with ⌘C and ⌘V (sent as Ctrl+C and Ctrl+V) and use Control as the Win key. When controlling a Mac, the same switch sends Ctrl+C as ⌘C and the Win key as Control. Menu shortcuts are unchanged. The browser forgets this setting on refresh.
-- **Floating toolbar**: in a window or in fullscreen, hover over or tap the short line at the center of the top edge of the picture. Move away to hide the toolbar. Click the pin to keep it visible without resizing the picture; click again to restore auto-hide. Use the position button next to the pin or **Settings → General → Floating toolbar position** to choose the top, bottom, left or right edge. The console remembers both choices across remote desktops, terminals and separate display windows.
+- **Floating toolbar**: in a window or in fullscreen, hover over or tap the short line at the center of the top edge of the picture. Move away to hide the toolbar. Click the pin to keep it visible without resizing the picture; click again to restore auto-hide. Use the position button next to the pin or **Settings → General → Floating toolbar position** to choose the top, bottom, left or right edge. The console remembers both choices across remote desktops and separate display windows. Terminal windows have their own tab strip and status bar.
 - In fullscreen the tab bar is hidden. Keyboard Lock requires browser support and can only capture system shortcuts in fullscreen
 - **Playing games**: on a native desktop controller, choose **Auto** or **Game** on the toolbar under **Mouse**. See [Mouse](#mouse).
 - Network hiccups reconnect automatically. If the user at the host disconnects you, the console says so and doesn't reconnect
@@ -448,7 +449,7 @@ This processing runs locally without changing stream resolution or using more ba
 
 ### Screen annotations
 
-In a supported **single-display control** session in the native desktop app, open **More → Annotate screen**. Marks are sent on release. Losing focus ends annotation. Switch from stitched mode to one display first.
+In a supported **single-display control** session in the native desktop app, open **More → Annotate screen**. You see a local preview as you drag. Only the completed stroke is sent when you release the mouse. Losing focus ends annotation. Switch from stitched mode to one display first.
 
 From the web console, connect to a Windows, macOS or Linux (X11) desktop. Click the pencil **Annotate screen** beside **Quality**. Choose the pen, line, arrow, rectangle or ellipse and drag on the picture. You see a local preview as you drag. Release to show the mark on the host's screen. For arrows, drag from the tail to the point you want to highlight.
 
@@ -578,14 +579,14 @@ Available with Windows 11 (build 20348 or later), macOS and Linux hosts, not in 
 On a native **Windows or Linux controller**, you can send the remote picture to OBS on **this computer**:
 
 1. Check the local USB/IP driver: [usbip-win2](#windows-installation) on Windows, or `vhci-hcd` and `uvcvideo` with USB/IP attach permissions on Linux.
-2. In a **Control** or **View only** session, wait for the picture. Open **More**, click **Airhand Screen → OBS**, then confirm **Start output**.
+2. In a **Control** or **View only** session, wait for the picture. Choose **More → Devices & output → Output to OBS**, then confirm **Start output**.
 3. In OBS, add a video capture device and select **Airhand Screen**. When done, choose **Stop output** in Airhand or disconnect.
 
 This local USB/IP device provides **only the first video stream (stream 0)**, not a stitched view. While in use it may require reading frames back from the GPU. **Other local apps with camera access can also read the picture**, even when Airhand is in the background. To send a local webcam in the opposite direction, use [Airhand Camera](#usb-video).
 
 ### USB video
 
-On a Windows controller, choose **More → Forward camera** in a live control session. In the web console, use the camera button in a secure browser context with WebCodecs. Allow camera access if prompted. On the host, choose **Airhand Camera** in the app that needs video.
+On a Windows controller, choose **More → Devices & output → Forward camera** in a live control session. In the web console, use the camera button in a secure browser context with WebCodecs. Allow camera access if prompted. On the host, choose **Airhand Camera** in the app that needs video.
 
 The Windows controller opens the first camera only while the remote app reads the virtual device. Forwarding is off by default and stops when the session loses focus or disconnects. Other applications with camera access on the host may also read the device. Enable the microphone separately for sound.
 
@@ -593,7 +594,7 @@ Install the driver **on the host**: usbip-win2 for Windows, or `vhci-hcd`, `uvcv
 
 ### Microphone
 
-On desktop choose **More → Forward mic** to send the default recording device to a remote meeting or voice app. It is off by default and stops when the native window loses focus. In the web console, use the microphone button. Allow access when the operating system or browser asks.
+On desktop click the **microphone** next to the speaker to open **More**, then choose **Devices & output → Forward mic** to send your default recording device to a remote meeting or voice app. The panel shows when a driver is missing or the microphone is in use. Forwarding is off by default. Click the toolbar microphone again to stop, or switch away from the session window. In the web console, use the microphone button. Allow access when the operating system or browser asks.
 
 On [Android phones and tablets](android.md#remote-screen) and [iPhone or iPad](ios.md#remote-screen), open **Media → Audio** in the session menu and allow microphone access when prompted. Backgrounding the app, switching to view only or losing the connection turns forwarding off. Mobile hosts cannot receive a forwarded microphone.
 
@@ -645,7 +646,7 @@ Gamepads connected to the computer or phone you control from (Xbox, PlayStation,
   sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput
   ```
 - **macOS, Android and iOS hosts** can't take gamepads (macOS has no way for an app to plug in a virtual gamepad)
-- **Native desktop controllers**: choose **More → Forward gamepad**. Windows uses XInput, macOS uses GameController and Linux uses SDL2. Esc or losing focus stops forwarding
+- **Native desktop controllers**: choose **More → Devices & output → Forward gamepad**. Windows uses XInput, macOS uses GameController and Linux uses SDL2. Esc or losing focus stops forwarding
 - **Web console**: press a gamepad button first so the browser can detect it. The toolbar lists devices and forwards them to the active tab
 - **Android**: menu → **Keyboard & input** → **Gamepads**. On a TV, gamepads are sent too (play the computer's games on the TV); press **Select + Start** on the gamepad to open the menu, where the gamepad navigates as usual
 - **iPhone / iPad**: menu → **Gamepads**
@@ -667,16 +668,18 @@ An app session starts without streaming the desktop. It sends the list of window
 
 ### Remote terminal
 
-Choose **Terminal** when connecting by code or opening a saved computer. The native terminal opens in a separate window; the web console uses a tab. No screen capture or video encoding is needed, so command-line sessions use little bandwidth and do not wake the remote display.
+Choose **Terminal** when connecting by code or opening a saved computer. The native desktop app opens a separate, tabbed terminal window. No screen capture or video encoding is needed, so command-line sessions use little bandwidth and do not wake the remote display.
 
 - The terminal runs as the **signed-in user** on the remote computer, just like a terminal they open themselves (same `PATH`, home directory and settings): PowerShell 7 (if installed) or Windows PowerShell on Windows, their usual shell on macOS / Linux (as a login shell, so `~/.zprofile` and `~/.bash_profile` are read). To use another shell, set `terminal_shell` in the remote `config.toml` (see [Configuration file](#configuration-file)). When Airhand is installed for all users on Windows, the host is a system service (SYSTEM): it starts a helper process as the signed-in user to run the terminal, so it can't open one while nobody is signed in
 - Authentication is the same as for remote control. Turning off **Allow remote terminals** under **Share this device** on the host ends existing terminals and refuses new ones
-- **Copy and paste**: drag to select in the native terminal and copy with Ctrl+Shift+C or ⌘C on macOS. Ctrl+C still interrupts. Hold Shift to select or scroll local history when a program handles the mouse. Paste with **Paste text**, Ctrl+Shift+V or ⌘V on macOS. In the web console, Ctrl+V (⌘V) or right-click pastes
-- **Disconnect without stopping work**: close the tab or controller window, or click Disconnect. Programs keep running on the host. Open Terminal on that computer again from the same controller to resume. If several terminals are detached, choose one by number or start a new one. Network drops still trigger automatic reconnection. The host keeps the latest 1 MiB of output per terminal in memory; older output can't be replayed
-- **View on the host**: under **Share this device → Remote terminals on this device**, select **View** for a connected or detached terminal. The viewer is read-only and does not resize the terminal
-- **Native desktop terminal**: use the font buttons or Ctrl with `+`, `-` or `0` to enlarge, shrink or reset the text. Choose **End terminal** or press Ctrl+Shift+E, then Ctrl+Shift+Enter to confirm or Esc to cancel. After exit, Ctrl+Shift+N starts a new shell. Use ⌘ instead of Ctrl on macOS. Unlike disconnecting, ending a terminal stops the remote programs
+- **Desktop tabs**: click **+ New terminal** or press Ctrl+Shift+T (also Ctrl+Shift+N) for up to eight tabs per window. Click a tab or use Ctrl+Tab / Ctrl+Shift+Tab to cycle. A green dot marks new output. Double-click a tab or press Ctrl+Shift+R to rename it for this window. Switching preserves each shell and scroll position. On macOS use ⌘ instead of Ctrl for creating, renaming, resizing text and ending terminals
+- **Copy and paste**: drag to select in the native terminal and copy with Ctrl+Shift+C or ⌘C on macOS. Ctrl+C still interrupts. Hold Shift to select or scroll local history when a program handles the mouse. Paste with **Paste**, Ctrl+Shift+V or ⌘V on macOS. In the web console, Ctrl+V (⌘V) or right-click pastes
+- **Disconnect without stopping work**: close the window or click **Disconnect** at the top right. All programs keep running. Reopen Terminal from the same controller to resume a single detached terminal automatically. If there are several, pick one by number, resume all if they fit, or start a new one. Use **Resume** in the tab strip to return to the remaining ones. Network drops trigger automatic reconnection for each tab. The host keeps the latest 1 MiB of output per terminal in memory; older output can't be replayed
+- **View and adjust**: click the connection status at the bottom to verify the safety code. Use the font buttons or Ctrl with `+`, `-` or `0` to enlarge, shrink or reset the text. Click **Latest** or press Shift+End to return from scrollback
+- **End just the current terminal**: choose **End terminal** at the bottom right or press Ctrl+Shift+E. Check the terminal number before confirming with Ctrl+Shift+Enter, or cancel with Esc. The final output stays available until you choose **Close tab** or press Ctrl+Shift+W
+- **View on the host**: under **Share this device → Local terminals**, find a connected or background terminal by device, endpoint and number. The tray menu also links to **Local terminals** while shells are running. **View output** is read-only and does not resize the terminal. Closing the viewer keeps programs running
 - **Other ways to end a terminal**: exit the shell with `exit`, or choose **End terminal** in the host viewer and confirm. Disconnecting all controllers on the host, changing its control code, turning off remote terminals or quitting Airhand on the host also ends the terminals. They don't survive a host restart
-- You can open several terminals on the same computer (one per window or browser tab). A phone can't be the remote side of a terminal (it has no shell to offer), but it can open one, see below
+- A phone can't host a terminal, but it can open one on a computer, as described below
 - With a lot of output (say, `cat` on a big file) the remote side only sends as much as the console has shown, so nothing piles up and Ctrl+C takes effect right away
 
 **From a phone (Android / iOS)**: on the Remote tab, tap **Terminal** before entering the control code. In My devices, tapping a computer's name opens its desktop. For a terminal, tap the terminal icon next to the computer or choose **More → Open terminal**. The terminal opens in a native full-screen view:
