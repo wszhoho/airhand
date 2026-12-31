@@ -488,6 +488,8 @@ impl Hub {
         let Some(target) = self.selected(cx).cloned() else {
             return;
         };
+        // 窗口几何随设备一起清除（仅在删除成功后）。
+        let remembered = target.host_key.clone();
         self.confirming_removal = false;
         self.power.clear();
         let page = self.page.clone();
@@ -500,10 +502,14 @@ impl Hub {
             let result = task.await;
             let _ = this.update_in(cx, |hub, w, cx| {
                 match result {
-                    Ok(()) if hub.page == page && hub.selected(cx).is_none() => {
-                        hub.select(Page::Quick, w, cx);
+                    Ok(()) => {
+                        if let Some(key) = remembered.as_deref() {
+                            preferences::forget_geometry(key, cx);
+                        }
+                        if hub.page == page && hub.selected(cx).is_none() {
+                            hub.select(Page::Quick, w, cx);
+                        }
                     }
-                    Ok(()) => {}
                     Err(error) => {
                         hub.notice = Some(format!(
                             "{} {error:#}",
@@ -619,8 +625,10 @@ impl Hub {
             mode,
         };
         let title = launch.window_title();
+        // 按设备恢复上次关闭时的窗口几何；无记录或越屏时保持默认居中。
+        let geometry = preferences::geometry(launch.device.host_key.as_deref(), cx);
         let workspace = self.workspace.clone();
-        let task = open_glass(window(&title, 1120., 720., cx), cx, move |window, cx| {
+        let task = open_glass(session_window(&title, geometry, cx), cx, move |window, cx| {
             cx.new(|cx| Remote::new(launch, controller, workspace, window, cx))
         });
         cx.spawn(async move |this, cx| {
